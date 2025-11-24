@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación XV Aleida</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+
+
+
+
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: linear-gradient(
+        135deg,
+        #f8c8d8, /* rosa blush */
+        #ffd7b5, /* durazno suave */
+        #ffe6c9, /* melón clarito */
+        #f3d1e6  /* rosa pastel lilita */
+      );
+      background-size: 400% 400%;
+      animation: fondoPastel 12s ease infinite;
+
+      font-family: 'Great Vibes', italic;
+      overflow:hidden;
+      min-height:100vh;
+    }
+
+    @keyframes fondoPastel {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .letter-gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 12px;
+      margin-top: 30px;
+      padding-bottom: 10px;
+    }
+
+.floating {
+  position: fixed;
+  bottom: -40px;
+  font-size: 2.3rem;
+  opacity: 0;
+  animation: floatUp 4s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-600px) scale(1.2); opacity: 0; }
+}
+
+.letter-gallery img {
+  flex: 0 0 auto; /* Evita que se estiren */
+  width: 150px;   /* Tamaño de miniatura */
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.letter-gallery img:hover {
+  transform: scale(1.1);
+}
+
+/* Ocultar scrollbars en algunos navegadores */
+.letter-gallery::-webkit-scrollbar {
+  height: 8px;
+}
+.letter-gallery::-webkit-scrollbar-thumb {
+  background: #2c1f0f;
+  border-radius: 4px;
+}
+    
+
+    /* --- Sobre cerrado --- */
+    .closed-envelope {
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%) scale(0.6);
+      width:450px;
+      height:230px;
+      background-color: #F6C9D4; /* MÁS SÓLIDO */
+      border-radius:12px;
+      opacity:0;
+      transition: opacity 1s ease, transform 1s ease;
+      cursor:pointer;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+      z-index: 10;
+
+    }
+    .closed-envelope.show {
+      opacity:1;
+      transform:translate(-50%,-50%) scale(1);
+    }
+
+    /* Texto sobre el sobre */
+    .envelope-text {
+      position:absolute;
+      width:100%;
+      height:100%;  
+      padding:12px;
+      color:#2c1f0f;
+      font-family:'Dancing Script', cursive;
+    }
+
+    .envelope-text .from {
+      position:absolute;
+      top:16px;
+      left:12px;
+      font-size:1.30rem;
+      opacity:0.85;
+    }
+
+    .envelope-text .to {
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      font-size:3.3rem;
+      font-weight:bold;
+      opacity:0.9;
+    }
+
+    /* --- CARTA --- */
+    .letter-container {
+        font-family:'Great Vibes', italic;
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%) scale(1.0);
+      opacity:0;
+      width:80vw;
+      max-width:920px;
+      transition:1s ease;
+      display:none;
+      z-index: 11;
+
+    }
+    .letter-container.show {
+      display:block;
+      opacity:1;
+      transform:translate(-50%,-50%) scale(1);
+    }
+
+    .letter {
+  background:#FADDEA;
+  padding:40px;
+  border-radius:12px;
+  box-shadow:0 0 25px rgba(0,0,0,0.4);
+  color:#2c1f0f;
+  line-height:1.6;
+  font-size:1.50rem;
+
+  /* --- AGREGADO PARA SCROLL INTERNO --- */
+  max-height:80vh;
+  overflow-y:auto;
+  scrollbar-width: thin;
+  scrollbar-color:#FADDEA, #F6C9D4;
+
+  
+}
+
+
+    h2 {
+      text-align:center;
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    .btn {
+      width:max-content;
+      padding:12px 24px;
+      background:#2c1f0f;
+      color:#fff;
+      border:none;
+      border-radius:6px;
+      margin:30px auto 0;
+      display:block;
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    /* --- GALERÍA --- */
+    .gallery-container {
+      width:85vw;
+      max-width:900px;
+      margin:0 auto;
+      opacity:0;
+      display:none;
+      transition:1s ease;
+      transform:translateY(20px) scale(0.9);
+    }
+    .gallery-container.show {
+      display:block;
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
+      gap:16px;
+      margin-top:50px;
+    }
+
+    .gallery img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.3);
+    }
+
+    /* --- MENSAJE FINAL --- */
+    .final-message {
+  display:none;
+  opacity:0;
+  transition:1s ease;
+  text-align:center;
+  margin:70px auto;
+  background:#F6C9D4; /* 💛 más fuerte y sólido */
+  padding:35px;
+  border-radius:15px;
+  color:#2c1f0f;
+  width:80vw;
+  max-width:650px;
+  font-size:1.7rem;
+  transform:translateY(20px) scale(0.9);
+  position: relative;
+  z-index: 9999;
+}
+
+
+    .final-message.show {
+      display:block;
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    audio { display:none; }
+
+    .btn-aceptar {
+  background: #ff9acb;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s ease;
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(255, 150, 200, 0.6);
+}
+
+.btn-aceptar:hover {
+  background: #ff7fbf;
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(255, 120, 185, 0.7);
+}
+
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" preload="auto">
+  <source src="la-bella-y-la-bestia-de-la-bella-y-la-bestia-versión-instrumental-con-orquesta-filarmónica.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<!-- SOBRE -->
+<div id="envelope" class="closed-envelope">
+  <div class="envelope-text">
+    <center><span class="to">MIS XV <br> ALEIDA</span></center>
+  </div>
+</div>
+
+<!-- CARTA -->
+    <div id="letterBox" class="letter-container">
+    <div class="letter">
+    <h2>Aleida</h2>
+
+    <center><p>
+Hoy estoy a punto de dar un paso importante…
+Un paso que no solo marca mis XV años, sino todo lo que he vivido, lo que he llorado, lo que he reído y lo que he amado.
+Y sería incompleto si no estuvieras tú.
+
+Por eso, con todo el corazón que tengo —el que siempre guardó un pedacito para ti—…
+
+quiero invitarte a formar parte de este día tan especial.
+
+Me encantaría que estés conmigo, celebrando, riendo, y siendo parte de este capítulo que recordaré siempre.</p>
+
+
+    <p>Gracias por formar parte de las memorias que han guiado su camino.</p>
+
+<h3 style="margin-top:25px; font-weight:bold;">👩🏻 Padres 👨🏻</h3>
+<p>Carlos Aponte Juárez</p>
+<p>Aleida Sarmiento Hernández</p>
+
+    
+
+
+    <h3 style="margin-top:25px; font-weight:bold;">⛪ Misa 🕊️</h3>
+    <h3 style="margin-top:25px; font-weight:bold;"><p>4:00 PM — Iglesia de San Jerónimo Tecuanipan</p></h3>
+
+    <h3 style="margin-top:25px; font-weight:bold;">🥂 Recepción ✨</h3>
+    <p>Calle Cuauhtémoc No. 3, San Jerónimo Tecuanipan</p>
+    <p>Sábado 20 de diciembre</p>
+<br>
+<center>
+    <div class="letter-gallery">
+  <img src="https://i.imgur.com/8UoVAtR.jpeg" alt="Foto 1">
+  <img src="https://i.imgur.com/ItUlyV1.jpeg" alt="Foto 2">
+  <img src="https://i.imgur.com/xflekfx.jpeg" alt="Foto 3">
+  <img src="https://i.imgur.com/MeKn1Ru.jpeg" alt="Foto 5">
+  <img src="https://i.imgur.com/hN46NHt.jpeg" alt="Foto 5">
+</div>
+</center>
+<br>
+    <p>Ojalá puedas venir, porque sería un honor mirar a mi alrededor y encontrarte ahí, acompañando esta versión de mí que, poquito a poquito, sigue creciendo… y que nunca olvida lo importante que has sido.</p>
+</center>
+ <center>
+  <button id="aceptarInvitacion" class="btn-aceptar" style="display:none;" onclick="acceptInvitation()">
+    💗 Aceptar invitación 💗
+  </button>
+</center>
+  </div>
+
+
+</div>
+
+
+
+
+<!-- GALERÍA -->
+<div id="galleryBox" class="gallery-container">
+<div class="gallery" id="gallery">
+<!-- Aquí metes tus 10 fotos -->
+
+
+</div>
+
+  <button class="btn" onclick="acceptInvitation()">Aceptar invitación</button>
+</div>
+
+<!-- MENSAJE FINAL -->
+<div id="finalMsg" class="final-message">
+  Su invitación ha sido registrada. <br>
+  Será un honor contar con su presencia en este día tan especial. <br>
+
+  <button id="cerrarBtn" class="btn-aceptar" onclick="cerrarTodo()">
+    ✨ Cerrar ✨
+  </button>
+</div>
+
+
+<script>
+
+function openEnvelope() {
+  const closed = document.querySelector('.closed-envelope');
+  const open = document.querySelector('.open-envelope');
+  const gallery = document.getElementById('galleryBox');
+  const music = document.getElementById('bgMusic');
+
+  closed.classList.add('hide');
+  setTimeout(() => {
+    open.classList.add('show');
+    gallery.classList.add('show');
+
+    // Reproducir música al abrir carta
+    music.currentTime = 0;
+    music.play().catch(e => {
+      console.log("Autoplay bloqueado, esperando otra interacción...");
+    });
+
+  }, 600);
+}
+
+function closeInvitation() {
+  const closed = document.querySelector('.closed-envelope');
+  const open = document.querySelector('.open-envelope');
+  const finalMsg = document.getElementById('finalMessage');
+  const music = document.getElementById('bgMusic');
+
+  finalMsg.classList.remove('show');
+  open.classList.remove('show');
+
+  // Detener música
+  music.pause();
+  music.currentTime = 0;
+
+  setTimeout(() => {
+    closed.classList.remove('hide');
+  }, 600);
+}
+
+/* FLORES Y CORAZONES ROSAS */
+function floatingEmojis() {
+  const emojis = ["🌸", "💗", "💞", "🌷", "💐", "🩷"];
+  const emoji = document.createElement("div");
+  emoji.classList.add("floating");
+  emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  emoji.style.left = Math.random() * window.innerWidth + "px";
+  emoji.style.fontSize = (Math.random() * 2 + 2.5) + "rem"; 
+  document.body.appendChild(emoji);
+
+  setTimeout(() => emoji.remove(), 4000);
+}
+
+setInterval(floatingEmojis, 300);
+
+
+
+  /* MOSTRAR SOBRE */
+  setTimeout(()=>{
+    document.getElementById('envelope').classList.add('show');
+  }, 1200);
+
+  /* ABRIR CARTA */
+  envelope.onclick = () => {
+  envelope.classList.remove('show');
+  setTimeout(()=>{
+    envelope.style.display="none";
+    letterBox.classList.add('show');
+
+    // 💗 Mostrar el botón SOLO cuando la carta se abre
+    document.getElementById('aceptarInvitacion').style.display = "block";
+
+    document.getElementById('bgMusic').play();
+  }, 500);
+};
+
+
+  /* ABRIR GALERÍA */
+  function openGallery() {
+    letterBox.classList.remove('show');
+    setTimeout(()=>{
+      document.getElementById('galleryBox').classList.add('show');
+    }, 500);
+  }
+
+  /* ACEPTAR INVITACIÓN */
+  function acceptInvitation() {
+  // Ocultar carta
+  letterBox.classList.remove('show');
+  
+  setTimeout(() => {
+    letterBox.style.display = "none"; // la quita completamente
+
+    // Ocultar galería si estuviera abierta
+    galleryBox.classList.remove('show');
+    galleryBox.style.display = "none";
+
+    // Mostrar mensaje final
+    finalMsg.style.display = "block";
+    setTimeout(() => {
+      finalMsg.classList.add('show');
+    }, 50);
+
+  }, 400);
+}
+
+function cerrarTodo() {
+  // Ocultar mensaje final
+  finalMsg.classList.remove("show");
+
+  setTimeout(() => {
+    finalMsg.style.display = "none";
+
+    // Reiniciar sobre cerrado
+    envelope.style.display = "block";
+    setTimeout(() => {
+      envelope.classList.add("show");
+    }, 50);
+
+  }, 400);
+}
+
+</script>
+
+</body>
+</html>
